@@ -1,0 +1,13 @@
+Debtors owe the company money: they have the liability to pay. The company, on the other hand, has a liability to pay its creditors. The IFRS, an international standard for accounting, states that expenses should be recognized in the same period as the revenues to which they relate (expenses are always made in order to gain revenue). It is not recognized when incurred. In not so technical words: whenever the company receives an invoice from a creditor, it must recognize it by posting a journal entry for the expenses (expenses payable when those expenses are unpaid). Liabilities and equity are by default credited when increasing, and debited when decreasing, whereas assets are by default debited when increasing, and credited when decreasing. There are, however, some accounts that do not follow these rules. Those accounts are expenses(this has nothing to do with expenses payable), which are debited when increasing and credited when decreasing, and depreciation, which is credited when increasing and debited when increasing. In fact, the reason for this is that expenses are reducing the net income balance and depreciation reducing the asset balance.
+
+When developing the software, we not necessarily need to know about credit and debit. In fact, we could choose to skip all of it because we are only concerned about the amount of an account which will result in a balance. It is the user that will give meaning to those accounts and interpret it. However, unless someone proves me wrong, I do suggest to add a property of enum BalanceType to the Account. It might be required later on to form financial reports, although I am aware of the fact that this could be interpreted by our own code by simply checking the position of the account type in the balance sheet. Last but not least, it offers the possibility to recognize those “anti-accounts” such as depreciation and expenses (I don’t know the proper word for this type of accounts in English), since in this case Account as well as AccountType (which is the name in the balance sheet and should also be a new struct or class) would contain a property BalanceType. If BalanceType of Account != BalancyType of AccountType, then Account is such an anti-account. AccountType might actually be the same as a Ledger name.
+
+Our application will contain a page which allows the user to:
+* View debtors and all their information 
+* View total open, how often it is reminded
+* Send reminders 
+
+Another page to:
+* View creditors and all their information
+* View total to be paid, how many days open
+* View if there are any reasons why it is not paid yet (which is done in the Invoice Center, discussed on the [Invoice Center](https://github.com/caveofjulian/GremmerGC/wiki/Invoice-Center) section)
